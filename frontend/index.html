@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VisionCut AI — Intelligent Video Editing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  body {
+    font-family: Inter, sans-serif;
+    background: radial-gradient(circle at top, #eef2ff, #ffffff 60%);
+  }
+
+  .glow {
+    box-shadow: 0 0 30px rgba(99,102,241,0.25);
+  }
+
+  .glow-soft {
+    box-shadow: 0 0 20px rgba(99,102,241,0.15);
+  }
+
+  .glass {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .btn-glow {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 8px 25px rgba(79,70,229,0.4);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 12px 35px rgba(79,70,229,0.6);
+    transform: translateY(-1px);
+  }
+</style>
+
+</head>
+<body class="bg-white text-gray-900">
+
+<!-- Navbar -->
+<nav class="fixed w-full z-50 glass border-b glow-soft">
+
+  <div class="flex justify-between items-center px-10 py-4">
+    <div class="text-2xl font-bold">VisionCut <span class="text-indigo-600">AI</span></div>
+    <div class="space-x-6 text-sm flex items-center">
+  <a href="#features" class="hover:text-indigo-600">Features</a>
+  <a href="#how" class="hover:text-indigo-600">How it works</a>
+
+  <button onclick="openLogin()" class="hover:text-indigo-600 font-medium">
+    Login
+  </button>
+
+  <a href="#studio" class="bg-indigo-600 text-white px-5 py-2 rounded-md hover:bg-indigo-700">
+    Launch Editor
+  </a>
+</div>
+
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="pt-28 px-10 py-24 grid md:grid-cols-2 gap-12 items-center bg-slate-50">
+  
+  <!-- LEFT: Text -->
+  <div>
+    <h1 class="text-5xl font-bold leading-tight mb-6">
+      Edit Smarter. Create Faster. <br>
+      with <span class="text-indigo-600">VisionCut AI</span>
+    </h1>
+    <p class="text-lg text-gray-600 mb-8">
+      Your intelligent video & audio editing assistant.  
+      Describe what you want — VisionCut AI does the rest.
+    </p>
+    <a href="#studio"
+       class="bg-indigo-600 text-white px-8 py-4 rounded-md text-lg hover:bg-indigo-700">
+      Start Editing Now
+    </a>
+  </div>
+
+  <!-- RIGHT: Video Collage -->
+  <div class="grid grid-cols-3 gap-5">
+
+  <!-- Food -->
+  <div class="rounded-2xl overflow-hidden shadow-lg relative">
+   <video autoplay muted loop playsinline
+  class="w-full h-40 object-cover">
+  <source src="https://v1.pinimg.com/videos/iht/720p/31/7a/60/317a600b708d9eb97aba1a68749d2545.mp4" type="video/mp4">
+</video>
+
+    <span class="absolute bottom-3 left-3 text-white text-lg font-semibold">Food</span>
+  </div>
+
+  <!-- Vloggers (big center) -->
+  <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-xl relative">
+    <video autoplay muted loop playsinline
+      class="w-full h-full object-cover">
+      <source src="https://filmora.wondershare.com/video/product/res_v-temp5.mp4" type="video/mp4">
+    </video>
+    <span class="absolute bottom-4 left-4 text-white text-2xl font-semibold">Vloggers</span>
+  </div>
+
+  <!-- Gamer -->
+  <div class="rounded-2xl overflow-hidden shadow-lg relative">
+    <video autoplay muted loop playsinline
+      class="w-full h-40 object-cover">
+      <source src="https://v1.pinimg.com/videos/iht/720p/9d/be/89/9dbe89ea5b344e4efafed47420c44dcb.mp4" type="video/mp4">
+    </video>
+    <span class="absolute bottom-3 left-3 text-white text-lg font-semibold">Gamer</span>
+  </div>
+
+  <!-- Marketer -->
+  <div class="rounded-2xl overflow-hidden shadow-lg relative">
+    <video autoplay muted loop playsinline
+      class="w-full h-40 object-cover">
+      <source src="https://v1.pinimg.com/videos/iht/720p/d2/b0/1a/d2b01af048f701626c8b4c2a8070474a.mp4" type="video/mp4">
+    </video>
+    <span class="absolute bottom-3 left-3 text-white text-lg font-semibold">Marketer</span>
+  </div>
+
+  <!-- Beauty -->
+  <div class="rounded-2xl overflow-hidden shadow-lg relative">
+    <video autoplay muted loop playsinline
+      class="w-full h-40 object-cover">
+      <source src="https://v1.pinimg.com/videos/iht/expMp4/54/9b/ad/549bad41e1b63516d9f0c800d0e8ae04_720w.mp4" type="video/mp4">
+    </video>
+    <span class="absolute bottom-3 left-3 text-white text-lg font-semibold">Beauty</span>
+  </div>
+
+  <!-- Reviewer -->
+  <div class="rounded-2xl overflow-hidden shadow-lg relative">
+    <video autoplay muted loop playsinline
+      class="w-full h-40 object-cover">
+      <source src="https://filmora.wondershare.com/video/product/res_v-temp1.mp4" type="video/mp4">
+    </video>
+    <span class="absolute bottom-3 left-3 text-white text-lg font-semibold">Reviewer</span>
+  </div>
+
+</div>
+
+    <!-- Glow -->
+    <div class="absolute inset-0 bg-indigo-500/10 blur-3xl rounded-full"></div>
+  </div>
+
+</section>
+
+
+<!-- Features -->
+<section id="features" class="px-10 py-20">
+  <h2 class="text-4xl font-bold text-center mb-12">Powerful AI Features</h2>
+  <div class="grid md:grid-cols-4 gap-8 text-center">
+    <div class="p-6 rounded-xl border hover:shadow-lg">
+      <h3 class="font-semibold text-xl mb-2">Emotion-Aware Editing</h3>
+      <p class="text-gray-600">Detects tone & energy to keep best moments.</p>
+    </div>
+    <div class="p-6 rounded-xl border hover:shadow-lg">
+      <h3 class="font-semibold text-xl mb-2">AI Creative Brain</h3>
+      <p class="text-gray-600">Decides pacing & cuts like a director.</p>
+    </div>
+    <div class="p-6 rounded-xl border hover:shadow-lg">
+      <h3 class="font-semibold text-xl mb-2">Auto Story Structuring</h3>
+      <p class="text-gray-600">Builds engaging narratives automatically.</p>
+    </div>
+    <div class="p-6 rounded-xl border hover:shadow-lg">
+      <h3 class="font-semibold text-xl mb-2">Multi-Platform Output</h3>
+      <p class="text-gray-600">YouTube, Instagram, TikTok — one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How -->
+<section id="how" class="px-10 py-20 bg-slate-50 text-center">
+  <h2 class="text-4xl font-bold mb-12">How VisionCut AI Works</h2>
+  <div class="flex flex-wrap justify-center gap-8 text-sm">
+    <div>🔍 Write Prompt</div>
+    <div>📤 Upload Video</div>
+    <div>🧠 AI Understands</div>
+    <div>✂️ Auto Edit</div>
+    <div>⬇️ Export</div>
+  </div>
+</section>
+
+<!-- Studio -->
+ <section id="studio" style="padding:80px 0;background:#f1f5f9;">
+  <div class="glass glow-soft" style="
+  max-width:1200px;
+  margin:auto;
+  border-radius:20px;
+  padding:40px 36px;
+">
+
+
+    <!-- Title -->
+    <h2 style="text-align:center;font-size:36px;font-weight:700;margin-bottom:40px;">
+      VisionCut AI Studio
+    </h2>
+
+    <!-- Upload -->
+    <div style="margin-bottom:32px;">
+      <h3 style="margin-bottom:12px;">Upload Video</h3>
+      <label style="
+        display:block;
+        border:2px dashed #cbd5f5;
+        border-radius:14px;
+        padding:30px;
+        text-align:center;
+        cursor:pointer;
+        color:#2563eb;
+        font-weight:600;
+      ">
+        Click to choose a video file
+        <input type="file" id="videoInput" accept="video/*" hidden>
+      </label>
+
+      <!-- Only video visible -->
+      <video id="preview" controls style="
+        width:100%;
+        margin-top:16px;
+        border-radius:14px;
+        background:black;
+        display:none;
+      "></video>
+    </div>
+
+    <!-- Prompt -->
+    <div style="display:flex;gap:12px;margin-bottom:40px;">
+      <input id="prompt" placeholder="Create a fast-paced happy 10s Instagram reel..."
+        style="
+          flex:1;
+          padding:16px;
+          border-radius:12px;
+          border:1px solid #e5e7eb;
+          font-size:15px;
+        ">
+      <button onclick="startUnderstanding()" style="
+        background:#2563eb;
+        border:none;
+        padding:16px 28px;
+        border-radius:12px;
+        color:white;
+        font-weight:600;
+        cursor:pointer;
+      ">
+        Start Editing
+      </button>
+    </div>
+
+    <!-- AI Understanding -->
+    <div style="margin-bottom:32px;">
+      <h3 style="margin-bottom:12px;">AI Understanding</h3>
+      <ul id="aiUnderstanding" style="
+        list-style:none;
+        line-height:1.9;
+        color:#334155;
+        background:#f8fafc;
+        padding:20px;
+        border-radius:14px;
+        border:1px solid #e5e7eb;
+      ">
+        <li>Waiting for prompt & video…</li>
+      </ul>
+    </div>
+
+    <!-- Terminal -->
+    <div id="terminal" style="
+      background:#0f172a;
+      color:#e5e7eb;
+      border-radius:14px;
+      padding:20px;
+      height:220px;
+      overflow-y:auto;
+      font-size:13px;
+      margin-bottom:40px;
+    ">
+      <p style="color:#22c55e;">[AI] System ready.</p>
+    </div>
+
+    <!-- Final Output -->
+    <div style="text-align:center;">
+      <h3 style="margin-bottom:12px;">Final Output</h3>
+      <video id="resultVideo" controls style="
+        width:100%;
+        border-radius:14px;
+        background:black;
+      "></video>
+      <button onclick="download()" style="
+        margin-top:20px;
+        background:#16a34a;
+        border:none;
+        padding:14px 30px;
+        border-radius:12px;
+        color:white;
+        font-weight:600;
+        cursor:pointer;
+      ">
+        Download Video
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Login Modal -->
+<div id="loginModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-2xl w-full max-w-md p-8 relative shadow-2xl">
+    <button onclick="closeLogin()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl">&times;</button>
+
+    <h2 class="text-2xl font-bold mb-6 text-center">Login to VisionCut AI</h2>
+
+    <div class="space-y-4">
+      <input id="loginEmail" type="email" placeholder="Email"
+        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+      <input id="loginPassword" type="password" placeholder="Password"
+        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+      <button onclick="loginUser()"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700">
+        Login
+      </button>
+
+      <p class="text-sm text-center text-gray-500">
+        Demo only — backend auth can be connected later.
+      </p>
+    </div>
+  </div>
+</div>
+<!-- Auth Modal -->
+<div id="authModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-2xl w-full max-w-md p-8 relative shadow-2xl">
+    <button onclick="closeAuth()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl">&times;</button>
+
+    <!-- Tabs -->
+    <div class="flex mb-6 border-b">
+      <button id="tabRegister" onclick="showRegister()"
+        class="flex-1 py-2 font-semibold border-b-2 border-indigo-600 text-indigo-600">
+        Register
+      </button>
+      <button id="tabLogin" onclick="showLogin()"
+        class="flex-1 py-2 font-semibold text-gray-500">
+        Login
+      </button>
+    </div>
+
+    <!-- Register -->
+    <div id="registerForm" class="space-y-4">
+      <input id="regName" type="text" placeholder="Full Name"
+        class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+      <input id="regEmail" type="email" placeholder="Email"
+        class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+      <input id="regPassword" type="password" placeholder="Password"
+        class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+      <button onclick="registerUser()"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700">
+        Create Account
+      </button>
+      <p class="text-xs text-center text-gray-500">Demo only — stored locally</p>
+    </div>
+
+    <!-- Login -->
+    <div id="loginForm" class="space-y-4 hidden">
+      <input id="loginEmail" type="email" placeholder="Email"
+        class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+      <input id="loginPassword" type="password" placeholder="Password"
+        class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-indigo-500">
+      <button onclick="loginUser()"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700">
+        Login
+      </button>
+      <p class="text-xs text-center text-gray-500">Use the account you registered</p>
+    </div>
+  </div>
+</div>
+
+
+<footer class="px-10 py-6 text-center text-sm text-gray-500 border-t">
+  © 2025 VisionCut AI. Built for creators.
+</footer>
+<script>
+  // Login modal controls
+function openLogin() {
+  document.getElementById("loginModal").classList.remove("hidden");
+  document.getElementById("loginModal").classList.add("flex");
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").classList.add("hidden");
+  document.getElementById("loginModal").classList.remove("flex");
+}
+
+// Demo login
+function loginUser() {
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPassword").value;
+
+  if (!email || !pass) {
+    alert("Please enter email and password");
+    return;
+  }
+
+  alert("Logged in as " + email + " (demo)");
+  closeLogin();
+}
+// Open / Close modal
+function openLogin() {
+  const m = document.getElementById("authModal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+  showRegister(); // default
+}
+function closeAuth() {
+  const m = document.getElementById("authModal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+// Tabs
+function showRegister() {
+  document.getElementById("registerForm").classList.remove("hidden");
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("tabRegister").classList.add("border-indigo-600","text-indigo-600");
+  document.getElementById("tabLogin").classList.remove("border-indigo-600","text-indigo-600");
+}
+function showLogin() {
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("tabLogin").classList.add("border-indigo-600","text-indigo-600");
+  document.getElementById("tabRegister").classList.remove("border-indigo-600","text-indigo-600");
+}
+
+// Demo Register
+function registerUser() {
+  const name = regName.value.trim();
+  const email = regEmail.value.trim();
+  const pass = regPassword.value.trim();
+
+  if (!name || !email || !pass) {
+    alert("Fill all fields");
+    return;
+  }
+  localStorage.setItem("visioncut_user", JSON.stringify({ name, email, pass }));
+  alert("Registered successfully! Please login.");
+  showLogin();
+}
+
+// Demo Login
+function loginUser() {
+  const email = loginEmail.value.trim();
+  const pass = loginPassword.value.trim();
+  const user = JSON.parse(localStorage.getItem("visioncut_user") || "{}");
+
+  if (email === user.email && pass === user.pass) {
+    alert("Welcome, " + user.name + "!");
+    closeAuth();
+  } else {
+    alert("Invalid credentials. Please register first.");
+  }
+}
+
+// Studio functionality
+const videoInput = document.getElementById("videoInput");
+const preview = document.getElementById("preview");
+const resultVideo = document.getElementById("resultVideo");
+const terminal = document.getElementById("terminal");
+const aiBox = document.getElementById("aiUnderstanding");
+
+let uploadedURL = null;
+
+// Upload handler
+videoInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (file) {
+    uploadedURL = URL.createObjectURL(file);
+    preview.src = uploadedURL;
+    preview.style.display = "block";   // 👈 show preview
+
+    resultVideo.src = "";             // don’t show final yet
+    log("Video uploaded: " + file.name);
+  }
+});
+
+// Log to terminal
+function log(msg){
+  const p = document.createElement("p");
+  p.innerHTML = `<span style="color:#22c55e;">[AI]</span> ${msg}`;
+  terminal.appendChild(p);
+  terminal.scrollTop = terminal.scrollHeight;
+}
+
+// Start Editing button
+function startUnderstanding() {
+  if (!uploadedURL) {
+    alert("Please upload a video first.");
+    return;
+  }
+
+  aiBox.innerHTML = `
+    <li>• Platform: Instagram (9:16)</li>
+    <li>• Target duration: 10 seconds</li>
+    <li>• Editing style: Fast-paced</li>
+    <li>• Priority: High-energy moments</li>
+    <li>• Silence handling: Remove gaps</li>
+  `;
+
+  terminal.innerHTML = "";
+
+  const steps = [
+    "Reading prompt intent…",
+    "Selecting platform rules…",
+    "Segmenting video into chunks…",
+    "Analyzing audio energy…",
+    "Removing silent sections…",
+    "Ranking best moments…",
+    "Assembling final cut…",
+    "Rendering output…",
+    "Editing complete ✔"
+  ];
+
+  let i = 0;
+  const t = setInterval(() => {
+    log(steps[i]);
+    i++;
+    if (i === steps.length) {
+      clearInterval(t);
+      resultVideo.src = uploadedURL;   // ✅ show final only now
+      log("Final video ready.");
+    }
+  }, 700);
+}
+
+// Download demo
+function download() {
+  alert("Demo only. Backend will provide final edited video.");
+}
+</script>
+
+</body>
+</html>
